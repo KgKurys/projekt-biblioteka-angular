@@ -1,59 +1,73 @@
-# Biblioteka – projekt Angular
+# Biblioteka - projekt Angular
 
-**Temat:** Biblioteka
-**Skład grupy:** Grzegorz Kuryś, Łukasz Regliński
+Temat: Biblioteka
+Skład grupy: Grzegorz Kuryś, Łukasz Regliński
 
-Aplikacja do obsługi biblioteki: katalog książek, czytelnicy oraz wypożyczenia i zwroty. Dane trzymane na json-server.
+Aplikacja dla bibliotekarza. Można w niej prowadzić katalog książek, listę czytelników i obsługiwać wypożyczenia. Dane trzymamy na json-server.
 
 ## Klasy i pola
 
-- **Book** – `id: number`, `title: string`, `isbn: string`, `publishedDate: Date`, `pageCount: number`, `genres: string[]`, `author: Author`, `copies: BookCopy[]`
-- **Author** – `firstName: string`, `lastName: string`, `birthDate: Date`
-- **BookCopy** – `inventoryNumber: string`, `condition: string`
-- **Reader** – `id: number`, `firstName: string`, `lastName: string`, `email: string`, `birthDate: Date`, `address: Address`
-- **Address** – `street: string`, `city: string`, `postalCode: string`
-- **Loan** – `id: number`, `bookId: number`, `inventoryNumber: string`, `readerId: number`, `loanDate: Date`, `dueDate: Date`, `returnDate: Date | null`
+- Book: `id: number`, `title: string`, `isbn: string`, `publishedDate: Date`, `pageCount: number`, `genres: string[]`, `author: Author`, `copies: BookCopy[]`
+- Author: `firstName: string`, `lastName: string`, `birthDate: Date`
+- BookCopy: `inventoryNumber: string`, `condition: 'nowy' | 'dobry' | 'zniszczony'`
+- Reader: `id: number`, `firstName: string`, `lastName: string`, `email: string`, `birthDate: Date`, `address: Address`
+- Address: `street: string`, `city: string`, `postalCode: string`
+- Loan: `id: number`, `bookId: number`, `inventoryNumber: string`, `readerId: number`, `loanDate: Date`, `dueDate: Date`, `returnDate: Date | null`
 
-Dostępność egzemplarza nie jest zapisywana – egzemplarz jest wypożyczony, jeśli istnieje wypożyczenie z jego `inventoryNumber` i bez `returnDate`.
+Nie zapisujemy, czy egzemplarz jest dostępny. Sprawdzamy to po wypożyczeniach: jeśli jest wypożyczenie z danym `inventoryNumber` bez `returnDate`, to egzemplarz jest wypożyczony.
 
 ## Funkcjonalności
 
 - dodawanie, edycja i usuwanie książek
 - dodawanie, edycja i usuwanie czytelników
-- sortowanie książek (tytuł, data wydania – rosnąco/malejąco)
+- sortowanie książek po tytule i dacie wydania (rosnąco i malejąco)
 - wyszukiwanie książek po tytule i autorze
 - szczegóły książki (`/books/:id`)
-- wypożyczanie i zwrot konkretnego egzemplarza książki
-- lista wypożyczeń po terminie
+- wypożyczanie i zwrot konkretnego egzemplarza
 - przedłużanie terminu zwrotu
+- filtr pokazujący tylko wypożyczenia po terminie
 
 ## Architektura komponentów
 
-Każdy formularz ma **rodzica** (mądry – jedyny połączony z serwisem) i **dwoje dzieci** (głupie – tylko pola i walidacja): formularz dodawania i formularz edycji.
+Dzielimy komponenty na mądre i głupie. Mądre korzystają z serwisów i trzymają dane. Głupie tylko wyświetlają to, co dostaną przez `@Input`, i zgłaszają akcje przez `@Output`.
 
-- **AppComponent** – główny komponent aplikacji. Zawiera pasek nawigacji i `router-outlet`, w którym wyświetlają się pozostałe widoki.
-- **NavbarComponent** – menu z linkami do książek, czytelników i wypożyczeń.
-- **BookListComponent** (`/books`) – lista książek z wyszukiwaniem i sortowaniem. Bierze dane z `BookService`. Każdą książkę wyświetla w `BookCardComponent`, a sortowanie obsługuje `SortBarComponent`.
-- **BookCardComponent** – karta jednej książki. Dostaje książkę od listy (`@Input book: Book`) i informuje listę o usunięciu (`@Output deleteBook: number` – id książki).
-- **SortBarComponent** – przyciski sortowania. Przekazuje liście wybrany sposób sortowania (`@Output sortChange: string`).
-- **BookDetailsComponent** (`/books/:id`) – szczegóły jednej książki: autor i egzemplarze. Bierze `id` z adresu i szuka książki w danych `BookService`.
-- **BookFormPageComponent** (`/books/new`, `/books/:id/edit`) – rodzic formularzy książki, jedyny z nich połączony z `BookService`. Zależnie od adresu wyświetla jedno z dzieci i zapisuje to, co od niego dostanie.
-  - **BookAddFormComponent** – formularz nowej książki. Nic nie dostaje od rodzica, oddaje nową książkę (`@Output add: Book`), a rodzic zapisuje ją przez `BookService` (`POST /books`).
-  - **BookEditFormComponent** – formularz edycji. Dostaje książkę od rodzica (`@Input book: Book`), oddaje zmienioną (`@Output update: Book`), a rodzic zapisuje ją przez `BookService` (`PUT /books/:id`).
-- **ReaderListComponent** (`/readers`) – lista czytelników z możliwością usuwania. Korzysta z `ReaderService`.
-- **ReaderFormPageComponent** (`/readers/new`, `/readers/:id/edit`) – rodzic formularzy czytelnika, jedyny z nich połączony z `ReaderService`.
-  - **ReaderAddFormComponent** – formularz nowego czytelnika (`@Output add: Reader`) → `POST /readers`.
-  - **ReaderEditFormComponent** – formularz edycji (`@Input reader: Reader`, `@Output update: Reader`) → `PUT /readers/:id`.
-- **LoanListComponent** (`/loans`) – lista wypożyczeń z przyciskiem zwrotu, wypożyczenia po terminie są wyróżnione. Zwrot ustawia `returnDate` przez `LoanService`.
-- **LoanFormPageComponent** (`/loans/new`, `/loans/:id/edit`) – rodzic formularzy wypożyczenia, jedyny z nich połączony z serwisami.
-  - **LoanAddFormComponent** – nowe wypożyczenie: wybór czytelnika, książki i dostępnego egzemplarza. Dostaje od rodzica tylko listy do wyboru (`@Input readers: Reader[]`, `@Input books: Book[]`), oddaje wypożyczenie (`@Output add: Loan`) → `POST /loans`.
-  - **LoanEditFormComponent** – przedłużenie terminu zwrotu (`@Input loan: Loan`, `@Output update: Loan`) → `PATCH /loans/:id` z nowym `dueDate`.
+Przy formularzach dodawanie i edycja to osobne mądre komponenty, ale oba używają tego samego głupiego formularza z polami i walidacją. Dzięki temu nie powtarzamy kodu formularza.
+
+### Ogólne
+
+- AppComponent - menu z linkami (książki, czytelnicy, wypożyczenia) i `router-outlet`.
+
+### Książki
+
+- BookListComponent (`/books`), mądry - pobiera książki z `BookService`, filtruje je i sortuje. Przy każdej książce są przyciski Szczegóły, Edytuj i Usuń.
+  - BookFilterBarComponent, głupi - pole wyszukiwania i przyciski sortowania. `@Output searchChange: string`, `@Output sortChange: { field: 'title' | 'publishedDate', dir: 'asc' | 'desc' }`
+- BookDetailsComponent (`/books/:id`), mądry - pokazuje autora i egzemplarze książki razem z ich dostępnością.
+- BookAddFormComponent (`/books/new`), mądry - pokazuje pusty BookFormComponent, a po zapisie wysyła `POST /books`.
+- BookEditFormComponent (`/books/:id/edit`), mądry - bierze książkę po `id` z adresu, wstawia ją do BookFormComponent, a po zapisie wysyła `PUT /books/:id`.
+- BookFormComponent, głupi - formularz książki używany przy dodawaniu i edycji. `@Input book?: Book`, `@Output save: Book`
+
+### Czytelnicy
+
+- ReaderListComponent (`/readers`), mądry - lista czytelników z `ReaderService`, przyciski Edytuj i Usuń.
+- ReaderAddFormComponent (`/readers/new`), mądry - pusty ReaderFormComponent, po zapisie `POST /readers`.
+- ReaderEditFormComponent (`/readers/:id/edit`), mądry - wstawia czytelnika do ReaderFormComponent, po zapisie `PUT /readers/:id`.
+- ReaderFormComponent, głupi - formularz czytelnika używany przy dodawaniu i edycji. `@Input reader?: Reader`, `@Output save: Reader`
+
+### Wypożyczenia
+
+- LoanListComponent (`/loans`), mądry - lista wypożyczeń z `LoanService`. Ma przełącznik "tylko po terminie", wyróżnia wypożyczenia po terminie, a przy każdym są przyciski Zwrot i Przedłuż (z wyborem nowej daty).
+- LoanAddFormComponent (`/loans/new`), mądry - przekazuje do LoanFormComponent czytelników i książki z dostępnymi egzemplarzami, a po zapisie wysyła `POST /loans`.
+- LoanFormComponent, głupi - wybór czytelnika, książki i egzemplarza. `@Input readers: Reader[]`, `@Input books: Book[]`, `@Output save: Loan`
 
 ## Komunikacja z API
 
-Serwisy `BookService`, `ReaderService` i `LoanService` łączą się z json-server (`http://localhost:3000`).
+Serwisy `BookService`, `ReaderService` i `LoanService` łączą się z json-server 0.17 pod `http://localhost:3000`.
 
-- Każdy serwis pobiera swoją listę **raz** i trzyma ją w pamięci – wszystkie komponenty korzystają z tej samej kopii (np. szczegóły i edycja książki nie pobierają jej ponownie).
-- Po dodaniu, edycji lub usunięciu wysyłane jest jedno zapytanie (`POST` / `PUT` / `DELETE`), a lista w pamięci jest poprawiana lokalnie, bez ponownego pobierania.
-- Wyszukiwanie i sortowanie działają w przeglądarce, bez zapytań do serwera.
-- Wypożyczenie to jeden `POST /loans`, zwrot to jeden `PATCH /loans/:id` z `returnDate`.
+Żeby nie odpytywać serwera za często:
+
+- każdy serwis pobiera swoją listę raz i trzyma ją w pamięci, a komponenty korzystają z tej kopii. Jeśli pamięć jest pusta, np. po odświeżeniu strony, serwis pobiera listę jeszcze raz,
+- dodanie, edycja i usunięcie to jedno zapytanie (`POST`, `PUT`, `DELETE`). Potem poprawiamy listę w pamięci, zamiast pobierać wszystko od nowa,
+- wyszukiwanie, sortowanie i filtr po terminie działają po stronie przeglądarki,
+- wypożyczenie to `POST /loans`, a zwrot i przedłużenie to `PATCH /loans/:id`.
+
+Do tego serwis zamienia daty z serwera (przychodzą jako tekst) na `Date`. Nie da się też usunąć książki ani czytelnika, jeśli mają aktywne wypożyczenie.
