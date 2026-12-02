@@ -1,0 +1,117 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Wiedźmin: Ostatnie życzenie",
+      "isbn": "9788375780635",
+      "publishedDate": "1993-01-01",
+      "pageCount": 332,
+      "genres": ["fantasy"],
+      "author": { "firstName": "Andrzej", "lastName": "Sapkowski", "birthDate": "1948-06-21" },
+      "copies": [
+        { "inventoryNumber": "INV-0001", "condition": "dobry" },
+        { "inventoryNumber": "INV-0002", "condition": "nowy" },
+        { "inventoryNumber": "INV-0003", "condition": "zniszczony" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Władca Pierścieni: Drużyna Pierścienia",
+      "isbn": "9788300000012",
+      "publishedDate": "1954-07-29",
+      "pageCount": 432,
+      "genres": ["fantasy"],
+      "author": { "firstName": "J.R.R", "lastName": "Tolkien", "birthDate": "1892-01-03" },
+      "copies": [
+        { "inventoryNumber": "INV-0004", "condition": "dobry" },
+        { "inventoryNumber": "INV-0005", "condition": "nowy" },
+        { "inventoryNumber": "INV-0006", "condition": "zniszczony" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Władca Pierścieni: Dwie wieże",
+      "isbn": "9788375780635",
+      "publishedDate": "1954-11-11",
+      "pageCount": 352,
+      "genres": ["fantasy"],
+      "author": { "firstName": "J.R.R", "lastName": "Tolkien", "birthDate": "1892-01-03" },
+      "copies": [
+        { "inventoryNumber": "INV-0007", "condition": "dobry" },
+        { "inventoryNumber": "INV-0008", "condition": "nowy" },
+        { "inventoryNumber": "INV-0009", "condition": "zniszczony" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Władca Pierścieni: Powrót króla",
+      "isbn": "9788375780635",
+      "publishedDate": "1955-10-20",
+      "pageCount": 416,
+      "genres": ["fantasy"],
+      "author": { "firstName": "J.R.R", "lastName": "Tolkien", "birthDate": "1892-01-03" },
+      "copies": [
+        { "inventoryNumber": "INV-0010", "condition": "dobry" },
+        { "inventoryNumber": "INV-0011", "condition": "nowy" },
+        { "inventoryNumber": "INV-0012", "condition": "nowy" }
+      ]
+    }
+  ],
+  "readers": [
+    {
+        "id": 1,
+        "firstName": "Jan",
+        "lastName": "Kowalski",
+        "email": "test1@example.com",
+        "birthDate": "2000-01-01",
+        "address": {"street": "ul. Wiejska 45A", "city": "Białystok", "postalCode": "15-351"}
+    },
+    {
+        "id": 2,
+        "firstName": "Piotr",
+        "lastName": "Skowyrski",
+        "email": "test2@example.com",
+        "birthDate": "2001-02-02",
+        "address": {"street": "ul. Wiejska 45B", "city": "Białystok", "postalCode": "15-351"}
+    },
+    {
+        "id": 3,
+        "firstName": "Jarosław",
+        "lastName": "Pasza",
+        "email": "test3@example.com",
+        "birthDate": "2002-03-03",
+        "address": {"street": "ul. Wiejska 45C", "city": "Białystok", "postalCode": "15-351"}
+    }
+  ],
+  "loans": [
+    {
+        "id": 1,
+        "bookId": 1,
+        "inventoryNumber": "INV-0001",
+        "readerId": 1,
+        "loanDate": "2026-12-02",
+        "dueDate": "2027-01-02",
+        "returnDate": null
+    },
+
+    {
+        "id": 2,
+        "bookId": 2,
+        "inventoryNumber": "INV-0005",
+        "readerId": 2,
+        "loanDate": "2026-11-01",
+        "dueDate": "2026-12-01",
+        "returnDate": null
+    },
+
+    {
+        "id": 3,
+        "bookId": 3,
+        "inventoryNumber": "INV-0009",
+        "readerId": 3,
+        "loanDate": "2026-11-01",
+        "dueDate": "2026-12-01",
+        "returnDate": "2026-12-01"
+    }
+  ]
+}
