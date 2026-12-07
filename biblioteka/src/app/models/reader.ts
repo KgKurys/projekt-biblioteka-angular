@@ -8,6 +8,6 @@ export interface Reader {
     firstName: string;
     lastName: string;
     email: string;
-    birthDate: Date;
+    birthDate: string;
     address: Address;
 }

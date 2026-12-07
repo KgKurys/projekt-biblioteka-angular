@@ -3,7 +3,7 @@ export interface Loan {
   bookId: number;
   inventoryNumber: string;
   readerId: number;
-  loanDate: Date;
-  dueDate: Date;
-  returnDate: Date | null;
+  loanDate: string;
+  dueDate: string;
+  returnDate: string | null;
 }
