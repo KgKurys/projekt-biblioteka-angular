@@ -1,7 +1,7 @@
 export interface Author{
     firstName: string;
     lastName: string;
-    birthDate: Date;
+    birthDate: string;
 }
 
 export interface BookCopy{
@@ -13,7 +13,7 @@ export interface Book {
     id: number; 
     title: string; 
     isbn: string; 
-    publishedDate: Date; 
+    publishedDate: string; 
     pageCount: number; 
     genres: string[]; 
     author: Author; 

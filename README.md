@@ -7,12 +7,12 @@ Aplikacja dla bibliotekarza. Można w niej prowadzić katalog książek, listę 
 
 ## Klasy i pola
 
-- Book: `id: number`, `title: string`, `isbn: string`, `publishedDate: Date`, `pageCount: number`, `genres: string[]`, `author: Author`, `copies: BookCopy[]`
-- Author: `firstName: string`, `lastName: string`, `birthDate: Date`
+- Book: `id: number`, `title: string`, `isbn: string`, `publishedDate: string`, `pageCount: number`, `genres: string[]`, `author: Author`, `copies: BookCopy[]`
+- Author: `firstName: string`, `lastName: string`, `birthDate: string`
 - BookCopy: `inventoryNumber: string`, `condition: 'nowy' | 'dobry' | 'zniszczony'`
-- Reader: `id: number`, `firstName: string`, `lastName: string`, `email: string`, `birthDate: Date`, `address: Address`
+- Reader: `id: number`, `firstName: string`, `lastName: string`, `email: string`, `birthDate: string`, `address: Address`
 - Address: `street: string`, `city: string`, `postalCode: string`
-- Loan: `id: number`, `bookId: number`, `inventoryNumber: string`, `readerId: number`, `loanDate: Date`, `dueDate: Date`, `returnDate: Date | null`
+- Loan: `id: number`, `bookId: number`, `inventoryNumber: string`, `readerId: number`, `loanDate: string`, `dueDate: string`, `returnDate: string | null`
 
 Nie zapisujemy, czy egzemplarz jest dostępny. Sprawdzamy to po wypożyczeniach: jeśli jest wypożyczenie z danym `inventoryNumber` bez `returnDate`, to egzemplarz jest wypożyczony.
 
@@ -70,4 +70,4 @@ Serwisy `BookService`, `ReaderService` i `LoanService` łączą się z json-serv
 - wyszukiwanie, sortowanie i filtr po terminie działają po stronie przeglądarki,
 - wypożyczenie to `POST /loans`, a zwrot i przedłużenie to `PATCH /loans/:id`.
 
-Do tego serwis zamienia daty z serwera (przychodzą jako tekst) na `Date`. Nie da się też usunąć książki ani czytelnika, jeśli mają aktywne wypożyczenie.
+Daty są przechowywane jako tekst w formacie `RRRR-MM-DD`, tak samo jak w `db.json` i w polu `<input type="date">`. Nie da się też usunąć książki ani czytelnika, jeśli mają aktywne wypożyczenie.
