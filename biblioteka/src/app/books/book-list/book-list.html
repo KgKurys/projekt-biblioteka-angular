@@ -1,10 +1,18 @@
 <h1>Książki</h1>
+<a routerLink="/books/new">Dodaj książkę</a>
 @if (books().length === 0){
     <p>Brak książek</p>
 }@else{
     <ul>
     @for (book of books(); track book.id){ 
-        <li>Tytuł: {{ book.title }} - Autor: {{book.author.lastName}} - Data Wydania: {{book.publishedDate | date: 'yyyy'}} - Ilosć sztuk: {{book.copies.length}}</li>
+        <li>
+            Tytuł: {{ book.title }} - 
+            Autor: {{book.author.lastName}} - 
+            Data Wydania: {{book.publishedDate | date: 'yyyy'}} - 
+            Ilość sztuk: {{book.copies.length}}, 
+            <a [routerLink]="['/books', book.id]"> Szczegóły</a>,
+            <a [routerLink]="['/books', book.id, 'edit']">Edytuj</a>
+        </li>
 }
 </ul>
 }
