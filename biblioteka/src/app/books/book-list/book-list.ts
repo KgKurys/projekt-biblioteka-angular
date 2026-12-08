@@ -1,8 +1,9 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { BookService } from '../../services/book-service';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-book-list',
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',

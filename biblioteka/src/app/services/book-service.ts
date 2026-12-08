@@ -11,9 +11,8 @@ export class BookService {
   readonly books = this._books.asReadonly();
 
   load(): void {
-    this.http.get<Book[]>(this.url).subscribe(books => this._books.set(books));
-    
-  };
+    this.http.get<Book[]>(this.url).subscribe(books => this._books.set(books)); 
+  }
     
 
   add(book: Omit<Book, 'id'>): Observable<Book> {

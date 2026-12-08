@@ -1,7 +1,10 @@
 <h1>Książki</h1>
-<ul>
+@if (books().length === 0){
+    <p>Brak książek</p>
+}@else{
+    <ul>
     @for (book of books(); track book.id){ 
-        <li>{{ book.title }}</li>
+        <li>Tytuł: {{ book.title }} - Autor: {{book.author.lastName}} - Data Wydania: {{book.publishedDate | date: 'yyyy'}} - Ilosć sztuk: {{book.copies.length}}</li>
 }
 </ul>
-
+}
