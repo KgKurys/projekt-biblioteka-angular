@@ -9,9 +9,9 @@ import { BookService } from '../../services/book-service';
 })
 export class BookList {
   private bookService = inject(BookService);
+  protected books = this.bookService.books;
 
   constructor(){
-    this.bookService.load();
-    console.log('Lista komponentu dziala')
+    this.bookService.load()
   }
 }

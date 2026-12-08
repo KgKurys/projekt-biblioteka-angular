@@ -1,1 +1,7 @@
-<p>book-list works!</p>
+<h1>Książki</h1>
+<ul>
+    @for (book of books(); track book.id){ 
+        <li>{{ book.title }}</li>
+}
+</ul>
+
