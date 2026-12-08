@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { BookService } from '../../services/book-service';
 
 @Component({
   imports: [],
@@ -6,4 +7,11 @@ import { Component } from '@angular/core';
   styleUrl: './book-list.css',
   templateUrl: './book-list.html',
 })
-export class BookList {}
+export class BookList {
+  private bookService = inject(BookService);
+
+  constructor(){
+    this.bookService.load();
+    console.log('Lista komponentu dziala')
+  }
+}

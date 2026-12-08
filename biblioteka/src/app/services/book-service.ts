@@ -11,8 +11,10 @@ export class BookService {
   readonly books = this._books.asReadonly();
 
   load(): void {
-    throw new Error('Do zrobienia');
-  }
+    this.http.get<Book[]>(this.url).subscribe(books => this._books.set(books));
+    
+  };
+    
 
   add(book: Omit<Book, 'id'>): Observable<Book> {
     throw new Error('Do zrobienia');
