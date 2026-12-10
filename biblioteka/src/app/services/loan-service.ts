@@ -22,7 +22,7 @@ export class LoanService {
     throw new Error('Do zrobienia');
   }
   
-  extend(id:number, dueDate:Date): Observable<Loan>{
+  extend(id:number, dueDate:string): Observable<Loan>{
     throw new Error('Do zrobienia')
   }
 
