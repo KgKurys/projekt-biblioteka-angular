@@ -1,1 +1,10 @@
-<p>book-details works!</p>
+@if (book(); as b){
+    <h1>{{b.title}}</h1>
+    <li>
+        Autor: {{b.author.firstName}} {{b.author.lastName}} -
+        Data Wydania: {{b.publishedDate | date: 'dd/MM/yyyy'}} -
+        ISBN: {{b.isbn}} -
+        Liczba stron: {{b.pageCount}} -
+        Ilość sztuk: {{b.copies.length}}
+    </li>
+}
