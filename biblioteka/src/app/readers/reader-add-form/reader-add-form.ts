@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { ReaderForm } from '../reader-form/reader-form';
 
 @Component({
-  imports: [],
+  imports: [ReaderForm],
   selector: 'app-reader-add-form',
   styleUrl: './reader-add-form.css',
   templateUrl: './reader-add-form.html',

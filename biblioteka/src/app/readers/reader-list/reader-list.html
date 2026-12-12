@@ -1,1 +1,35 @@
-<p>reader-list works!</p>
+<h2>Czytelnicy: {{ readerService.readers().length }}</h2>
+
+<a routerLink="/readers/new">Dodaj czytelnika</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Imię</th>
+            <th>Nazwisko</th>
+            <th>Email</th>
+            <th>Data urodzenia</th>
+            <th>Adres</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (reader of readerService.readers(); track reader.id) {
+            <tr>
+                <td>{{ reader.firstName }}</td>
+                <td>{{ reader.lastName }}</td>
+                <td>{{ reader.email }}</td>
+                <td>{{ reader.birthDate }}</td>
+                <td>{{ reader.address.street }}, {{ reader.address.postalCode }} {{ reader.address.city }}</td>
+                <td>
+                    <a routerLink="/readers/{{ reader.id }}/edit">Edytuj</a>
+                    <button (click)="onDelete(reader.id)">Usuń</button>
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="6">Brak czytelników</td>
+            </tr>
+        }
+    </tbody>
+</table>

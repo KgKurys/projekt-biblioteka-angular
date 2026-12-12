@@ -1,1 +1,59 @@
-<p>reader-form works!</p>
+<form [formGroup]="form">
+    <label>
+        Imię
+        <input type="text" formControlName="firstName">
+        @if (form.controls.firstName.invalid && form.controls.firstName.touched ) {
+            <small>Pole wymagane</small>
+        }
+    </label>
+    <label>
+        Nazwisko
+        <input type="text" formControlName="lastName">
+        @if (form.controls.lastName.invalid && form.controls.lastName.touched ) {
+            <small>Pole wymagane</small>
+        }
+    </label>
+    <label>
+        Email
+        <input type="email" formControlName="email">
+        @if (form.controls.email.hasError('email') && form.controls.email.touched) {
+            <small>Niepoprawny adres email</small>
+        } @else if (form.controls.email.invalid && form.controls.email.touched) {
+            <small>Pole wymagane</small>
+        }
+    </label>
+    <label>
+        Data urodzenia
+        <input type="date" formControlName="birthDate">
+        @if (form.controls.birthDate.invalid && form.controls.birthDate.touched) {
+            <small>Pole wymagane</small>
+        }
+    </label>
+    <fieldset formGroupName="address">
+        <legend>Adres</legend>
+        <label>
+            Ulica
+            <input type="text" formControlName="street">
+            @if (form.controls.address.controls.street.invalid && form.controls.address.controls.street.touched) {
+                <small>Pole wymagane</small>
+            }
+        </label>
+        <label>
+            Kod pocztowy
+            <input type="text" formControlName="postalCode">
+            @if (form.controls.address.controls.postalCode.hasError('pattern') && form.controls.address.controls.postalCode.touched) {
+                <small>Niepoprawny kod pocztowy. Format kodu pocztowego: 00-000</small>
+            } @else if (form.controls.address.controls.postalCode.invalid && form.controls.address.controls.postalCode.touched) {
+                <small>Pole wymagane</small>
+            }
+        </label>
+        <label>
+            Miasto
+            <input type="text" formControlName="city">
+            @if (form.controls.address.controls.city.invalid && form.controls.address.controls.city.touched) {
+                <small>Pole wymagane</small>
+            }
+        </label>
+    </fieldset>
+    <button type="submit" [disabled]="!form.valid">Zapisz</button>
+</form>
